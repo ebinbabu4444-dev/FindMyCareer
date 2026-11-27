@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - FindMyCareer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* ----- minimalist white + blue styling ----- */
+        body {
+            background: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 1.5rem;
+        }
+
+        .register-card {
+            background: #ffffff;
+            border: 1px solid rgba(37, 99, 235, 0.15);
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 40px -12px rgba(37, 99, 235, 0.15), 0 8px 20px -6px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(255, 255, 255, 0.9) inset;
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+            padding: 2.5rem 2rem;
+        }
+
+        .register-card:hover {
+            box-shadow: 0 28px 48px -14px rgba(37, 99, 235, 0.22), 0 12px 24px -8px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(37, 99, 235, 0.08) inset;
+            transform: translateY(-4px);
+        }
+
+        .register-card h3 {
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #0f172a;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .register-card h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 48px;
+            height: 3px;
+            background: linear-gradient(90deg, #2563eb, #3b82f6);
+            border-radius: 4px;
+        }
+
+        .form-control {
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 0.85rem 1rem;
+            font-size: 0.95rem;
+            background: #ffffff;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+        }
+
+        .form-control:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12), 0 4px 10px -4px rgba(37, 99, 235, 0.15);
+            background: #ffffff;
+        }
+
+        .form-control::placeholder {
+            color: #94a3b8;
+        }
+
+        .btn-primary {
+            background: linear-gradient(105deg, #2563eb 0%, #1e40af 100%);
+            border: none;
+            border-radius: 12px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            font-size: 0.95rem;
+            color: #ffffff;
+            transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+            box-shadow: 0 8px 20px -8px rgba(37, 99, 235, 0.35);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(105deg, #1e40af 0%, #2563eb 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 24px -10px rgba(37, 99, 235, 0.45);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .alert-danger {
+            border-radius: 10px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+            font-size: 0.85rem;
+            padding: 0.7rem 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .login-link {
+            color: #2563eb;
+            font-weight: 600;
+            text-decoration: none;
+            position: relative;
+            transition: color 0.2s;
+        }
+
+        .login-link::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: #2563eb;
+            transition: width 0.25s ease;
+        }
+
+        .login-link:hover {
+            color: #1e40af;
+        }
+
+        .login-link:hover::after {
+            width: 100%;
+        }
+
+        @media (max-width: 480px) {
+            .register-card {
+                padding: 1.8rem 1.2rem;
+                border-radius: 1.2rem;
+            }
+        }
+
+        /* ----- TOAST POPUP STYLES ----- */
+        .toast-notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: #f0fdf4;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+            padding: 12px 24px;
+            border-radius: 50px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 9999;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .toast-notification.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Toast Popup Element (Hidden by default) -->
+<div id="toast" class="toast-notification">
+    <span>✅</span>
+    <span>Account created! Redirecting to login...</span>
+</div>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-5 col-lg-4">
+            <div class="card register-card">
+                <h3 class="text-center w-100">Create Account</h3>
+                
+                <div id="error-msg" class="alert alert-danger d-none"></div>
+
+                <input type="text" id="name" class="form-control mb-3" placeholder="Full Name">
+                <input type="email" id="email" class="form-control mb-3" placeholder="Email address">
+                <input type="password" id="password" class="form-control mb-4" placeholder="Password">
+                
+                <button id="registerBtn" class="btn btn-primary w-100 mb-4" onclick="register()">Register</button>
+                
+                <p class="text-center mb-0" style="color: #475569; font-size: 0.9rem;">
+                    Already have an account? <a href="/login/" class="login-link">Login here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function register() {
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const btn = document.getElementById('registerBtn');
+        const errDiv = document.getElementById('error-msg');
+
+        // Reset UI & show loading
+        errDiv.classList.add('d-none');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Creating...';
+
+        fetch('/api/register/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name: name, email: email, password: password })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if(data.error) {
+                errDiv.innerText = data.error;
+                errDiv.classList.remove('d-none');
+                btn.disabled = false;
+                btn.innerText = "Register";
+            } else {
+                // 1. Show the small toast popup
+                const toast = document.getElementById('toast');
+                toast.classList.add('show');
+                
+                // 2. Reset form instantly
+                document.getElementById('name').value = '';
+                document.getElementById('email').value = '';
+                document.getElementById('password').value = '';
+                btn.disabled = false;
+                btn.innerText = "Register";
+
+                // 3. Wait 2 seconds for them to see the toast, then redirect
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                    window.location.href = '/login/';
+                }, 2000);
+            }
+        })
+        .catch(err => {
+            errDiv.innerText = "Something went wrong. Please try again.";
+            errDiv.classList.remove('d-none');
+            btn.disabled = false;
+            btn.innerText = "Register";
+        });
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - FindMyCareer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* ----- minimalist white + blue styling ----- */
+        body {
+            background: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 1.5rem;
+        }
+
+        .login-card {
+            background: #ffffff;
+            border: 1px solid rgba(37, 99, 235, 0.15);
+            border-radius: 1.5rem;
+            box-shadow:
+                0 20px 40px -12px rgba(37, 99, 235, 0.15),
+                0 8px 20px -6px rgba(0, 0, 0, 0.05),
+                0 0 0 1px rgba(255, 255, 255, 0.9) inset;
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+            padding: 2rem 1.8rem;
+        }
+
+        .login-card:hover {
+            box-shadow:
+                0 28px 48px -14px rgba(37, 99, 235, 0.22),
+                0 12px 24px -8px rgba(0, 0, 0, 0.08),
+                0 0 0 1px rgba(37, 99, 235, 0.08) inset;
+            transform: translateY(-4px);
+        }
+
+        .login-card h3 {
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #0f172a;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+
+        .login-card h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 48px;
+            height: 3px;
+            background: linear-gradient(90deg, #2563eb, #3b82f6);
+            border-radius: 4px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #1e293b;
+            margin-bottom: 0.4rem;
+        }
+
+        .form-control {
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            font-size: 0.95rem;
+            background: #ffffff;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+        }
+
+        .form-control:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12), 0 4px 10px -4px rgba(37, 99, 235, 0.15);
+            background: #ffffff;
+        }
+
+        .btn-primary {
+            background: linear-gradient(105deg, #2563eb 0%, #1e40af 100%);
+            border: none;
+            border-radius: 12px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            font-size: 0.95rem;
+            color: #ffffff;
+            transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+            box-shadow: 0 8px 20px -8px rgba(37, 99, 235, 0.35);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(105deg, #1e40af 0%, #2563eb 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 24px -10px rgba(37, 99, 235, 0.45);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.7;
+            transform: none;
+        }
+
+        .alert-danger {
+            border-radius: 10px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+            font-size: 0.85rem;
+            padding: 0.7rem 1rem;
+        }
+
+        .register-link {
+            color: #2563eb;
+            font-weight: 600;
+            text-decoration: none;
+            position: relative;
+            transition: color 0.2s;
+        }
+
+        .register-link::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: #2563eb;
+            transition: width 0.25s ease;
+        }
+
+        .register-link:hover {
+            color: #1e40af;
+        }
+
+        .register-link:hover::after {
+            width: 100%;
+        }
+
+        /* ----- forgot password styles ----- */
+        .forgot-link {
+            color: #64748b;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .forgot-link:hover {
+            color: #2563eb;
+        }
+
+        .otp-input {
+            letter-spacing: 0.5rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            text-align: center;
+            padding: 0.75rem;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+        }
+        .step-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            transition: background 0.3s;
+        }
+        .step-dot.active {
+            background: #2563eb;
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        .btn-link-back {
+            background: none;
+            border: none;
+            color: #64748b;
+            font-size: 0.85rem;
+            text-decoration: none;
+            padding: 0;
+            cursor: pointer;
+        }
+        .btn-link-back:hover {
+            color: #2563eb;
+        }
+
+        .timer-text {
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+
+        /* ============================================
+           TOAST NOTIFICATIONS — fast auto-dismiss
+           ============================================ */
+        .toast-container {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            max-width: 360px;
+            width: calc(100% - 2rem);
+            pointer-events: none;
+        }
+        .app-toast {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 0.85rem 1rem;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #fff;
+            box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.25);
+            transform: translateX(120%);
+            opacity: 0;
+            transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s;
+            pointer-events: auto;
+        }
+        .app-toast.show { transform: translateX(0); opacity: 1; }
+        .app-toast.toast-success { background: linear-gradient(105deg, #16a34a, #15803d); }
+        .app-toast.toast-error   { background: linear-gradient(105deg, #dc2626, #b91c1c); }
+        .app-toast.toast-info    { background: linear-gradient(105deg, #2563eb, #1e40af); }
+        .app-toast .toast-icon { font-size: 1.1rem; }
+        .app-toast .toast-msg  { flex: 1; }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 1.5rem 1.2rem;
+                border-radius: 1.2rem;
+            }
+            .toast-container { left: 1rem; right: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== TOAST CONTAINER ===== -->
+<div class="toast-container" id="toastContainer"></div>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-5 col-lg-4">
+            <div class="card login-card">
+
+                <!-- ========== LOGIN VIEW ========== -->
+                <div id="loginView">
+                    <h3 class="text-center mb-4 w-100">Login</h3>
+
+                    <!-- Message / Error Box -->
+                    <div id="errorBox" class="alert alert-danger d-none"></div>
+
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label class="form-label">Email (Username)</label>
+                            <input type="email" id="username" class="form-control" placeholder="you@example.com" required>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Password</label>
+                            <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+                        </div>
+                        <div class="mb-4 text-end">
+                            <a href="#" class="forgot-link" id="forgotLink">Forgot password?</a>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100" id="submitBtn">Login</button>
+                    </form>
+
+                    <p class="text-center mt-4 mb-0" style="color: #475569; font-size: 0.9rem;">
+                        Don't have an account? <a href="/register/" class="register-link">Register here</a>
+                    </p>
+                </div>
+
+                <!-- ========== FORGOT PASSWORD VIEW (Email step) ========== -->
+                <div id="forgotView" class="d-none">
+                    <h3 class="text-center mb-4 w-100">Reset Password</h3>
+
+                    <div class="step-indicator">
+                        <div class="step-dot active"></div>
+                        <div class="step-dot"></div>
+                        <div class="step-dot"></div>
+                    </div>
+
+                    <div id="forgotErrorBox" class="alert alert-danger d-none"></div>
+
+                    <p class="text-center mb-4" style="color: #475569; font-size: 0.9rem;">
+                        Enter your registered email and we'll send you a one-time password (OTP).
+                    </p>
+
+                    <form id="forgotForm">
+                        <div class="mb-4">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" id="forgotEmail" class="form-control" placeholder="you@example.com" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100" id="sendOtpBtn">Send OTP</button>
+                    </form>
+
+                    <p class="text-center mt-4 mb-0">
+                        <button type="button" class="btn-link-back" id="backToLogin1">&larr; Back to Login</button>
+                    </p>
+                </div>
+
+                <!-- ========== OTP VERIFICATION VIEW ========== -->
+                <div id="otpView" class="d-none">
+                    <h3 class="text-center mb-4 w-100">Verify OTP</h3>
+
+                    <div class="step-indicator">
+                        <div class="step-dot active"></div>
+                        <div class="step-dot active"></div>
+                        <div class="step-dot"></div>
+                    </div>
+
+                    <div id="otpErrorBox" class="alert alert-danger d-none"></div>
+
+                    <!-- ⚠️ OTP is NEVER displayed here — only sent to email -->
+                    <p class="text-center mb-4" style="color: #475569; font-size: 0.9rem;">
+                        We sent a 6-digit code to <br><strong id="otpEmailDisplay"></strong>
+                        <br><span style="font-size: 0.8rem; color: #94a3b8;">Please check your inbox (and spam folder).</span>
+                    </p>
+
+                    <form id="otpForm">
+                        <div class="mb-3">
+                            <label class="form-label">Enter OTP</label>
+                            <input type="text" id="otpInput" class="form-control otp-input"
+                                   placeholder="------" maxlength="6" inputmode="numeric"
+                                   pattern="[0-9]{6}" autocomplete="one-time-code" required>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="timer-text" id="otpTimer"></span>
+                            <button type="button" class="btn-link-back" id="resendOtpBtn" disabled>Resend OTP</button>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100" id="verifyOtpBtn">Verify OTP</button>
+                    </form>
+
+                    <p class="text-center mt-4 mb-0">
+                        <button type="button" class="btn-link-back" id="backToForgot">&larr; Change email</button>
+                    </p>
+                </div>
+
+                <!-- ========== NEW PASSWORD VIEW ========== -->
+                <div id="resetView" class="d-none">
+                    <h3 class="text-center mb-4 w-100">New Password</h3>
+
+                    <div class="step-indicator">
+                        <div class="step-dot active"></div>
+                        <div class="step-dot active"></div>
+                        <div class="step-dot active"></div>
+                    </div>
+
+                    <div id="resetErrorBox" class="alert alert-danger d-none"></div>
+
+                    <p class="text-center mb-4" style="color: #475569; font-size: 0.9rem;">
+                        Choose a new password for <strong id="resetEmailDisplay"></strong>.
+                        <br><span style="font-size: 0.8rem; color: #94a3b8;">A confirmation will be sent to your email.</span>
+                    </p>
+
+                    <form id="resetForm">
+                        <div class="mb-3">
+                            <label class="form-label">New Password</label>
+                            <input type="password" id="newPassword" class="form-control"
+                                   placeholder="••••••••" minlength="8" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label">Confirm New Password</label>
+                            <input type="password" id="confirmPassword" class="form-control"
+                                   placeholder="••••••••" minlength="8" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100" id="resetBtn">Reset Password</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ================================================
+    // ---- TOAST HELPER (fast auto-dismiss) ----
+    // ================================================
+    function showToast(message, type = 'info', duration = 2500) {
+        const container = document.getElementById('toastContainer');
+        const icons = { success: '✅', error: '❌', info: 'ℹ️' };
+        const toast = document.createElement('div');
+        toast.className = 'app-toast toast-' + type;
+        toast.innerHTML = `<span class="toast-icon">${icons[type] || 'ℹ️'}</span>
+                           <span class="toast-msg">${message}</span>`;
+        container.appendChild(toast);
+        requestAnimationFrame(() => toast.classList.add('show'));
+
+        // Auto-dismiss quickly
+        setTimeout(() => {
+            toast.classList.remove('show');
+            setTimeout(() => toast.remove(), 300);
+        }, duration);
+    }
+
+    // ================================================
+    // ---- API HELPER (real error messages) ----
+    // ================================================
+    async function apiPost(url, body) {
+        const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body),
+        });
+        const text = await res.text();
+        let data;
+        try { data = text ? JSON.parse(text) : {}; }
+        catch { data = { detail: `Server returned ${res.status}: ${text.slice(0, 200)}` }; }
+
+        if (!res.ok) {
+            throw new Error(data.detail || data.error || `HTTP ${res.status}`);
+        }
+        return data;
+    }
+
+    // ================================================
+    // ---- CHECK FOR REGISTRATION SUCCESS MESSAGE ----
+    // ================================================
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('registered') === 'true') {
+        showToast("Account created successfully! Check your email for login details.", "success", 4000);
+        window.history.replaceState({}, document.title, "/login/");
+    }
+
+    // ================================================
+    // ---- LOGIN LOGIC ----
+    // ================================================
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const btn = document.getElementById('submitBtn');
+        const errorBox = document.getElementById('errorBox');
+
+        btn.disabled = true;
+        btn.innerText = "Logging in...";
+        errorBox.classList.add('d-none');
+
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+
+        apiPost('/api/login/', { username: username, password: password })
+        .then(data => {
+            if (data.access) {
+                localStorage.setItem('access_token', data.access);
+                localStorage.setItem('refresh_token', data.refresh);
+                window.location.href = '/dashboard/';
+            } else {
+                throw new Error("Invalid server response.");
+            }
+        })
+        .catch(err => {
+            errorBox.innerText = "Error: " + err.message;
+            errorBox.classList.remove('d-none');
+            btn.disabled = false;
+            btn.innerText = "Login";
+        });
+    });
+
+    // ================================================
+    // ---- FORGOT PASSWORD FLOW ----
+    // ================================================
+
+    // View elements
+    const loginView   = document.getElementById('loginView');
+    const forgotView  = document.getElementById('forgotView');
+    const otpView     = document.getElementById('otpView');
+    const resetView   = document.getElementById('resetView');
+
+    // State variables
+    let resetEmail = '';
+    let resetToken = null;
+    let resendTimer = null;
+    let resendCountdown = 0;
+
+    // ---- Navigation helpers ----
+    function showView(view) {
+        [loginView, forgotView, otpView, resetView].forEach(v => v.classList.add('d-none'));
+        view.classList.remove('d-none');
+    }
+
+    function showError(boxId, msg) {
+        const box = document.getElementById(boxId);
+        box.innerText = "Error: " + msg;
+        box.classList.remove('d-none');
+    }
+
+    function hideError(boxId) {
+        document.getElementById(boxId).classList.add('d-none');
+    }
+
+    // ---- Open forgot password view ----
+    document.getElementById('forgotLink').addEventListener('click', function(e) {
+        e.preventDefault();
+        hideError('errorBox');
+        hideError('forgotErrorBox');
+        showView(forgotView);
+    });
+
+    document.getElementById('backToLogin1').addEventListener('click', function() {
+        hideError('forgotErrorBox');
+        showView(loginView);
+    });
+
+    document.getElementById('backToForgot').addEventListener('click', function() {
+        hideError('otpErrorBox');
+        showView(forgotView);
+    });
+
+    // ---- STEP 1: Send OTP to email ----
+    document.getElementById('forgotForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const btn = document.getElementById('sendOtpBtn');
+        const email = document.getElementById('forgotEmail').value.trim();
+
+        btn.disabled = true;
+        btn.innerText = "Sending...";
+        hideError('forgotErrorBox');
+
+        try {
+            await apiPost('/api/forgot-password/', { email: email });
+            resetEmail = email;
+            document.getElementById('otpEmailDisplay').innerText = email;
+            document.getElementById('otpInput').value = '';
+            hideError('otpErrorBox');
+            showView(otpView);
+            startResendTimer(60);
+            showToast("OTP sent to your email. Check your inbox.", "info", 2500);
+        } catch (err) {
+            showError('forgotErrorBox', err.message);
+        } finally {
+            btn.disabled = false;
+            btn.innerText = "Send OTP";
+        }
+    });
+
+    // ---- Resend timer ----
+    function startResendTimer(seconds) {
+        const resendBtn = document.getElementById('resendOtpBtn');
+        const timerText = document.getElementById('otpTimer');
+        resendCountdown = seconds;
+        resendBtn.disabled = true;
+
+        if (resendTimer) clearInterval(resendTimer);
+
+        const update = () => {
+            if (resendCountdown <= 0) {
+                clearInterval(resendTimer);
+                resendBtn.disabled = false;
+                timerText.innerText = '';
+                return;
+            }
+            timerText.innerText = `Resend available in ${resendCountdown}s`;
+            resendCountdown--;
+        };
+        update();
+        resendTimer = setInterval(update, 1000);
+    }
+
+    // ---- Resend OTP ----
+    document.getElementById('resendOtpBtn').addEventListener('click', async function() {
+        const btn = this;
+        btn.disabled = true;
+        hideError('otpErrorBox');
+
+        try {
+            await apiPost('/api/forgot-password/', { email: resetEmail });
+            startResendTimer(60);
+            showToast("New OTP sent to your email.", "info", 2500);
+        } catch (err) {
+            showError('otpErrorBox', err.message);
+            btn.disabled = false;
+        }
+    });
+
+    // ---- STEP 2: Verify OTP ----
+    document.getElementById('otpForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const btn = document.getElementById('verifyOtpBtn');
+        const otp = document.getElementById('otpInput').value.trim();
+
+        if (!/^\d{6}$/.test(otp)) {
+            showError('otpErrorBox', "Please enter the 6-digit code.");
+            return;
+        }
+
+        btn.disabled = true;
+        btn.innerText = "Verifying...";
+        hideError('otpErrorBox');
+
+        try {
+            const data = await apiPost('/api/verify-otp/', { email: resetEmail, otp: otp });
+            resetToken = data.reset_token || null;
+            if (!resetToken) throw new Error("Server did not return a reset token.");
+
+            // Pre-fill the email in the reset view
+            document.getElementById('resetEmailDisplay').innerText = resetEmail;
+            hideError('resetErrorBox');
+            showView(resetView);
+        } catch (err) {
+            showError('otpErrorBox', err.message);
+        } finally {
+            btn.disabled = false;
+            btn.innerText = "Verify OTP";
+        }
+    });
+
+    // ---- STEP 3: Set new password ----
+    document.getElementById('resetForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const btn = document.getElementById('resetBtn');
+        const pw1 = document.getElementById('newPassword').value;
+        const pw2 = document.getElementById('confirmPassword').value;
+
+        hideError('resetErrorBox');
+
+        if (pw1 !== pw2) {
+            showError('resetErrorBox', "Passwords do not match.");
+            return;
+        }
+        if (pw1.length < 8) {
+            showError('resetErrorBox', "Password must be at least 8 characters.");
+            return;
+        }
+
+        btn.disabled = true;
+        btn.innerText = "Resetting...";
+
+        try {
+            await apiPost('/api/reset-password/', {
+                email: resetEmail,
+                reset_token: resetToken,
+                new_password: pw1
+            });
+
+            // Reset state
+            resetEmail = '';
+            resetToken = null;
+            document.getElementById('forgotEmail').value = '';
+            document.getElementById('otpInput').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+
+            // Back to login
+            showView(loginView);
+            document.getElementById('errorBox').classList.add('d-none');
+
+            // Quick toast (2.5s), then it auto-dismisses
+            showToast("Password reset! New password sent to your email.", "success", 2500);
+        } catch (err) {
+            showError('resetErrorBox', err.message);
+        } finally {
+            btn.disabled = false;
+            btn.innerText = "Reset Password";
+        }
+    });
+</script>
+
+</body>
+</html>

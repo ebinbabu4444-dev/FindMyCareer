@@ -10,38 +10,58 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
-        /* Base Body */
+        /* Base Body - allow page scroll when content is taller than viewport */
         body { 
             font-family: 'Poppins', sans-serif; 
             background: #f0f8ff; 
             min-height: 100vh; 
+            display: flex;
+            flex-direction: column;
+            margin: 0;
+            overflow-y: auto;
         }
 
         /* Navbar */
         .navbar-brand { 
-            font-size: 28px;
+            font-size: 24px;
             font-weight: 800; 
             color: #0f172a; 
             text-decoration: none; 
         }
         .navbar-brand span { color: #0d6efd; }
 
+        /* Main Container */
+        .main-container {
+            flex: 1;
+            display: flex;
+            align-items: center; 
+            justify-content: center;
+            padding-top: 10px;
+            padding-bottom: 25px; 
+            min-height: 0;
+        }
+
         /* Main Quiz Container */
         .quiz-container {
             background: rgba(255, 255, 255, 0.98);
-            border-radius: 20px;
-            box-shadow: 0 15px 40px rgba(13, 110, 253, 0.15);
-            padding: 35px; 
-            max-width: 900px; 
-            margin: 0 auto 30px auto;
-            transition: max-width 0.3s ease, padding 0.3s ease;
+            border-radius: 18px;
+            box-shadow: 0 12px 35px rgba(13, 110, 253, 0.15);
+            padding: 35px 45px; 
+            width: 100%;
+            max-width: 880px; 
+            margin: 0 auto;
+            transition: all 0.3s ease;
+            
+            display: flex;
+            flex-direction: column;
         }
 
         /* --- PROGRESS BAR --- */
         .progress-wrapper {
             position: relative;
-            margin-bottom: 35px; 
-            padding: 0 15px;
+            margin-bottom: 30px; 
+            padding: 0 12px;
+            flex-shrink: 0; 
         }
         .progress-track-bg {
             position: absolute; top: 50%; left: 0; right: 0; height: 6px;
@@ -50,131 +70,205 @@
         .progress-track-fill {
             position: absolute; top: 50%; left: 0; height: 6px;
             background: linear-gradient(90deg, #0d6efd, #00d2ff);
-            border-radius: 10px; transform: translateY(-50%); z-index: 1; transition: width 0.4s ease;
-            box-shadow: 0 0 10px rgba(13, 110, 253, 0.5);
+            border-radius: 10px; transform: translateY(-50%); z-index: 1; 
+            transition: width 0.5s ease-in-out;
+            box-shadow: 0 0 10px rgba(13, 110, 253, 0.4);
         }
         .steps-container {
             display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 2;
         }
         .step-circle {
-            width: 35px; height: 35px; 
+            width: 34px; height: 34px; 
             border-radius: 50%; background-color: #fff; border: 3px solid #cbd5e1;
-            display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; color: #94a3b8; transition: all 0.3s ease;
+            display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; color: #94a3b8; 
+            transition: all 0.4s ease-in-out; 
         }
         .step-circle.active {
-            border-color: #0d6efd; background-color: #fff; color: #0d6efd; transform: scale(1.2);
-            box-shadow: 0 0 0 6px rgba(13, 110, 253, 0.15), 0 0 20px rgba(13, 110, 253, 0.4);
+            border-color: #0d6efd; background-color: #fff; color: #0d6efd; transform: scale(1.15);
+            box-shadow: 0 0 0 5px rgba(13, 110, 253, 0.15);
         }
         .step-circle.completed {
-            background-color: #10b981; border-color: #10b981; color: white; font-size: 1rem;
+            background-color: #10b981; border-color: #10b981; color: white; font-size: 0.9rem;
         }
 
         /* --- QUESTION & OPTIONS --- */
         .step-label {
             color: #0d6efd; font-weight: 700; font-size: 0.8rem; letter-spacing: 1px; margin-bottom: 8px; text-transform: uppercase;
+            flex-shrink: 0;
         }
         .question-header {
-            display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; margin-bottom: 30px;
+            display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; 
+            margin-bottom: 35px; 
+            flex-shrink: 0;
         }
         .question-text {
-            font-size: 1.6rem; 
+            font-size: 1.5rem; 
             font-weight: 700; color: #1e293b; margin: 0; line-height: 1.3; flex: 1; 
         }
 
-        .option-card {
-            border: 2px solid #e2e8f0; border-radius: 14px; padding: 15px; 
-            display: flex; align-items: center; cursor: pointer; transition: all 0.2s ease; background-color: #fff; height: 100%;
+        /* Options container */
+        #options-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-content: flex-start; 
+            margin-bottom: -10px; 
         }
+
+        .option-card {
+            border: 2px solid #e2e8f0; 
+            border-radius: 14px; 
+            padding: 18px 20px;
+            display: flex; 
+            align-items: flex-start;
+            cursor: pointer; 
+            transition: all 0.2s ease; 
+            background-color: #fff; 
+            height: 100%; 
+            min-height: 90px; 
+        }
+        
         .option-card:hover {
-            border-color: #0d6efd; background-color: #f8fbff; transform: translateY(-3px); box-shadow: 0 8px 15px rgba(13, 110, 253, 0.15);
+            border-color: #0d6efd; background-color: #f8fbff; transform: translateY(-2px); box-shadow: 0 6px 15px rgba(13, 110, 253, 0.12);
         }
         .option-card.selected {
             border-color: #10b981 !important; background-color: #ecfdf5 !important; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2) !important;
         }
+        
         .option-icon {
-            width: 45px; height: 45px; 
-            background: linear-gradient(135deg, #e0f2fe, #bae6fd); border-radius: 12px;
-            display: flex; align-items: center; justify-content: center; margin-right: 15px;
-            color: #0d6efd; font-size: 1.1rem; transition: all 0.3s ease; flex-shrink: 0;
+            width: 42px; 
+            height: 42px; 
+            background: linear-gradient(135deg, #e0f2fe, #bae6fd); 
+            border-radius: 10px;
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            margin-right: 16px; 
+            margin-top: 2px;
+            color: #0d6efd; 
+            font-size: 1.1rem; 
+            transition: all 0.3s ease; 
+            flex-shrink: 0;
         }
-        .option-card:hover .option-icon { background: linear-gradient(135deg, #0d6efd, #0050e6); color: white; transform: rotate(-10deg); }
-        .option-text { font-size: 0.95rem; font-weight: 600; color: #334155; margin: 0; line-height: 1.4; }
+        
+        .option-card:hover .option-icon { 
+            background: linear-gradient(135deg, #0d6efd, #0050e6); 
+            color: white; 
+            transform: rotate(-10deg); 
+        }
+        
+        .option-text { 
+            font-size: 0.95rem; 
+            font-weight: 600; 
+            color: #334155; 
+            margin: 0; 
+            line-height: 1.5;
+            word-break: break-word; 
+        }
 
-        /* --- RESULT PAGE STYLES (COMPACT) --- */
+        /* --- RESULT PAGE STYLES (single column, no image) --- */
         .result-container {
             background: #fff; border-radius: 16px; box-shadow: 0 15px 40px rgba(0,0,0,0.1);
-            overflow: hidden; display: flex; min-height: 500px; max-width: 950px; 
-            margin: 0 auto;
+            overflow: hidden; display: block; max-width: 880px; 
+            margin: 0 auto; width: 100%;
         }
-        .result-image-col {
-            flex: 0 0 38%; background-color: #1a202c; position: relative; display: flex; align-items: flex-end; padding: 25px;
-        }
-        .result-image-col img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.8; }
-        .result-image-text { position: relative; z-index: 2; color: white; }
-        .result-image-text h5 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; }
-        .result-image-text h2 { font-size: 2.2rem; font-weight: 800; line-height: 1.1; }
 
         .result-content-col {
-            flex: 1; padding: 35px; 
+            padding: 35px 40px;
             background-color: #f8fbff;
         }
         .badge-based-on {
-            background-color: #e0f2fe; color: #0d6efd; padding: 6px 14px; border-radius: 20px;
-            font-size: 0.75rem; font-weight: 700; display: inline-flex; align-items: center; margin-bottom: 15px;
+            background-color: #e0f2fe; color: #0d6efd; padding: 5px 12px; border-radius: 20px;
+            font-size: 0.75rem; font-weight: 700; display: inline-flex; align-items: center; margin-bottom: 12px;
         }
-        .result-title { font-size: 2rem; font-weight: 800; color: #1e293b; line-height: 1.2; margin-bottom: 12px; } 
+        .result-title { font-size: 1.8rem; font-weight: 800; color: #1e293b; line-height: 1.2; margin-bottom: 10px; } 
         .result-title span { color: #ea580c; }
-        .result-desc { color: #64748b; font-size: 1rem; margin-bottom: 20px; line-height: 1.5; } 
+        .result-desc { color: #64748b; font-size: 0.9rem; margin-bottom: 18px; line-height: 1.5; } 
         
-        .roadmap-box { background-color: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 14px; padding: 25px; } 
-        .roadmap-header { display: flex; align-items: center; margin-bottom: 15px; }
+        .roadmap-box { background-color: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 14px; padding: 20px; } 
+        .roadmap-header { display: flex; align-items: center; margin-bottom: 12px; }
         .roadmap-icon {
-            width: 45px; height: 45px; background: #dcfce7; color: #16a34a; border-radius: 10px;
-            display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-right: 12px;
+            width: 40px; height: 40px; background: #dcfce7; color: #16a34a; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center; font-size: 1.1rem; margin-right: 12px;
         }
-        .roadmap-header h4 { margin: 0; font-weight: 700; color: #14532d; font-size: 1.2rem; }
-        .roadmap-header p { margin: 0; color: #15803d; font-size: 0.85rem; }
+        .roadmap-header h4 { margin: 0; font-weight: 700; color: #14532d; font-size: 1.1rem; }
+        .roadmap-header p { margin: 0; color: #15803d; font-size: 0.8rem; }
         
         .tag-pill {
-            background: white; color: #334155; border: 1px solid #e2e8f0; padding: 5px 12px;
-            border-radius: 20px; font-size: 0.8rem; font-weight: 600; display: inline-block; margin-right: 6px; margin-bottom: 8px;
+            background: white; color: #334155; border: 1px solid #e2e8f0; padding: 4px 10px;
+            border-radius: 15px; font-size: 0.75rem; font-weight: 600; display: inline-block; margin-right: 6px; margin-bottom: 6px;
         }
         .skills-grid {
-            display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px 0; 
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0; 
         }
         .skill-card {
-            background: white; padding: 12px; border-radius: 10px; border: 1px solid #e2e8f0;
-            font-size: 0.85rem; font-weight: 500; color: #334155; display: flex; align-items: flex-start;
+            background: white; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0;
+            font-size: 0.8rem; font-weight: 500; color: #334155; display: flex; align-items: flex-start;
         }
-        .skill-card i { color: #16a34a; margin-right: 8px; margin-top: 2px; }
+        .skill-card i { color: #16a34a; margin-right: 6px; margin-top: 2px; }
 
-        .form-label-custom { font-weight: 600; color: #334155; font-size: 0.85rem; margin-bottom: 6px; }
-        .form-control-custom { border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; font-size: 0.95rem; }
+        .form-label-custom { font-weight: 600; color: #334155; font-size: 0.8rem; margin-bottom: 5px; }
+        .form-control-custom { border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px 12px; font-size: 0.9rem; }
         
-        .btn-email { background: #16a34a; color: white; border: none; padding: 12px; border-radius: 8px; font-weight: 700; font-size: 1rem; width: 100%; transition: 0.3s; }
+        .btn-email { background: #16a34a; color: white; border: none; padding: 11px; border-radius: 8px; font-weight: 700; font-size: 0.9rem; width: 100%; transition: 0.3s; }
         .btn-email:hover { background: #15803d; color: white; }
         
-        /* New Success Box Style */
         .success-message {
             background: #ecfdf5; border: 1px solid #10b981; border-radius: 10px;
-            padding: 20px; text-align: center; color: #065f46; font-weight: 600;
+            padding: 15px; text-align: center; color: #065f46; font-weight: 600;
             animation: bubblePop 0.4s ease-out;
         }
         @keyframes bubblePop { 0% { transform: scale(0.95); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            body {
+                height: auto;
+                min-height: 100vh;
+                overflow-y: auto;
+            }
+
+            .main-container {
+                align-items: flex-start;
+                padding-top: 15px;
+                padding-bottom: 30px;
+            }
+
+            .quiz-container {
+                padding: 25px 20px;
+                max-height: none;
+            }
+
+            .result-container {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .result-content-col {
+                padding: 20px;
+            }
+
+            #options-row > .col-md-6 {
+                width: 100%;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
     </style>
 </head>
 <body>
 
-    <nav class="navbar px-4 py-3">
+    <nav class="navbar px-4 py-2 flex-shrink-0">
         <a class="navbar-brand" href="/dashboard/">FIND<span>MYCAREER</span></a>
         <div>
-            <button class="btn btn-outline-danger btn-sm px-3 rounded-pill fw-bold" onclick="logout()">Logout</button>
+            <button class="btn btn-outline-danger btn-sm px-3 rounded-pill fw-bold" style="font-size: 0.85rem;" onclick="logout()">Logout</button>
         </div>
     </nav>
 
-    <div class="container pb-5">
+    <div class="container main-container">
         <div class="quiz-container" id="quiz-card">
-            <div class="text-center py-5">
+            <div class="text-center py-5 w-100" style="margin: auto;">
                 <div class="spinner-grow text-primary" style="width: 3rem; height: 3rem;" role="status"></div>
                 <p class="mt-4 text-muted fw-bold fs-5">Loading Questions...</p>
             </div>
@@ -195,32 +289,62 @@
     .then(res => res.json())
     .then(data => {
         if (!data || data.length === 0) {
-            document.getElementById('quiz-card').innerHTML = '<div class="alert alert-warning text-center">No questions found.</div>';
+            document.getElementById('quiz-card').innerHTML = '<div class="alert alert-warning text-center w-100" style="margin:auto;">No questions found.</div>';
             return;
         }
         questions = data;
+        buildQuizLayout(); 
         renderQuestion();
     })
     .catch(err => console.error("Error fetching questions:", err));
 
-    // 2. Render Questions
-    function renderQuestion() {
-        const q = questions[currentStep];
-        
+    // 2. Build layout once
+    function buildQuizLayout() {
         let progressHTML = `
             <div class="progress-wrapper">
                 <div class="progress-track-bg"></div>
-                <div class="progress-track-fill" style="width: ${(currentStep / (questions.length - 1)) * 100}%;"></div>
-                <div class="steps-container">
+                <div class="progress-track-fill" id="progress-fill" style="width: 0%;"></div>
+                <div class="steps-container" id="steps-container">
         `;
         for (let i = 0; i < questions.length; i++) {
-            let statusClass = i < currentStep ? 'completed' : (i === currentStep ? 'active' : '');
-            let content = i < currentStep ? '<i class="fas fa-check"></i>' : i + 1;
-            progressHTML += `<div class="step-circle ${statusClass}">${content}</div>`;
+            progressHTML += `<div class="step-circle" id="step-circle-${i}">${i + 1}</div>`;
         }
         progressHTML += `</div></div>`; 
 
-        const questionText = q.text_en;
+        const card = document.getElementById('quiz-card');
+        card.innerHTML = `
+            ${progressHTML}
+            <div class="step-label" id="step-label">QUESTION 1 OF ${questions.length}</div>
+            <div class="question-header">
+                <h2 class="question-text" id="question-text"></h2>
+            </div>
+            <div class="row g-3" id="options-row"></div>
+        `;
+    }
+
+    // 3. Render Questions
+    function renderQuestion() {
+        const q = questions[currentStep];
+        
+        const percent = (currentStep / (questions.length - 1)) * 100;
+        document.getElementById('progress-fill').style.width = `${percent}%`;
+
+        for (let i = 0; i < questions.length; i++) {
+            const circle = document.getElementById(`step-circle-${i}`);
+            circle.className = 'step-circle';
+            if (i < currentStep) {
+                circle.classList.add('completed');
+                circle.innerHTML = '<i class="fas fa-check"></i>';
+            } else if (i === currentStep) {
+                circle.classList.add('active');
+                circle.innerHTML = i + 1;
+            } else {
+                circle.innerHTML = i + 1;
+            }
+        }
+
+        document.getElementById('step-label').innerText = `QUESTION ${currentStep + 1} OF ${questions.length}`;
+        document.getElementById('question-text').innerText = q.text_en;
 
         let optionsHTML = '';
         q.options.forEach((opt, index) => {
@@ -228,29 +352,18 @@
             const optionText = opt.text_en;
             
             optionsHTML += `
-                <div class="col-md-6 mb-3">
-                    <div class="option-card" onclick="selectOption(${q.id}, ${opt.id}, this)">
+                <div class="col-md-6">
+                    <div class="option-card w-100" onclick="selectOption(${q.id}, ${opt.id}, this)">
                         <div class="option-icon"><i class="fas ${iconClass}"></i></div>
                         <p class="option-text">${optionText}</p>
                     </div>
                 </div>
             `;
         });
-
-        const card = document.getElementById('quiz-card');
-        card.innerHTML = `
-            ${progressHTML}
-            <div class="step-label">QUESTION ${currentStep + 1} OF ${questions.length}</div>
-            
-            <div class="question-header">
-                <h2 class="question-text">${questionText}</h2>
-            </div>
-            
-            <div class="row">${optionsHTML}</div>
-        `;
+        document.getElementById('options-row').innerHTML = optionsHTML;
     }
 
-    // 3. Handle Option Click
+    // 4. Handle Option Click
     function selectOption(questionId, optionId, element) {
         element.classList.add('selected');
         answers[questionId] = optionId;
@@ -260,63 +373,61 @@
                 currentStep++;
                 renderQuestion();
             } else {
-                renderStatusInterface(); // Triggers the new status interface
+                renderStatusInterface();
             }
         }, 300);
     }
 
-    // 4. NEW INTERFACE: CURRENT STATUS
+    // 5. CURRENT STATUS SCREEN
     function renderStatusInterface() {
         const card = document.getElementById('quiz-card');
-        card.style.maxWidth = '800px';
-        card.style.padding = '35px';
-        card.style.background = '#ffffff';
-        card.style.boxShadow = '0 10px 30px rgba(0,0,0,0.08)';
+        card.style.maxWidth = '880px';
+        card.style.padding = '35px 45px';
 
         const qText = "Which category describes your current status?";
 
         let greenTicksHTML = '';
         for (let i = 0; i < questions.length; i++) {
-            greenTicksHTML += `<div class="step-circle" style="background:#10b981; border-color:#10b981; color:white; width:32px; height:32px;"><i class="fas fa-check"></i></div>`;
+            greenTicksHTML += `<div class="step-circle" style="background:#10b981; border-color:#10b981; color:white; width:34px; height:34px;"><i class="fas fa-check" style="font-size:0.85rem;"></i></div>`;
         }
 
         card.innerHTML = `
-            <div class="progress-wrapper mb-4">
-                <div class="progress-track-bg" style="background: #e2e8f0; height: 8px;"></div>
-                <div class="progress-track-fill" style="width: 100%; background: #10b981; height: 8px;"></div>
+            <div class="progress-wrapper mb-3">
+                <div class="progress-track-bg" style="background: #e2e8f0; height: 6px;"></div>
+                <div class="progress-track-fill" style="width: 100%; background: #10b981; height: 6px;"></div>
                 <div class="steps-container">
                     ${greenTicksHTML}
-                    <div class="step-circle active" style="background:#0d6efd; border-color:#0d6efd; color:white; width:32px; height:32px;">${questions.length + 1}</div>
+                    <div class="step-circle active" style="background:#0d6efd; border-color:#0d6efd; color:white; width:34px; height:34px;">${questions.length + 1}</div>
                 </div>
             </div>
 
             <div class="step-label" style="color: #0d6efd;">QUESTION ${questions.length + 1} OF ${questions.length + 1}</div>
 
             <div class="question-header">
-                <h2 class="question-text" style="font-size: 1.6rem;">${qText}</h2>
+                <h2 class="question-text" style="font-size: 1.5rem;">${qText}</h2>
             </div>
 
-            <div class="row">
-                <div class="col-md-6 mb-3">
-                    <div class="option-card" onclick="selectStatusOption(this)">
+            <div class="row g-3" id="options-row">
+                <div class="col-md-6">
+                    <div class="option-card w-100" onclick="selectStatusOption(this)">
                         <div class="option-icon"><i class="far fa-window-maximize"></i></div>
                         <p class="option-text" data-en="College Student">College Student</p>
                     </div>
                 </div>
-                <div class="col-md-6 mb-3">
-                    <div class="option-card" onclick="selectStatusOption(this)">
+                <div class="col-md-6">
+                    <div class="option-card w-100" onclick="selectStatusOption(this)">
                         <div class="option-icon"><i class="fas fa-check"></i></div>
                         <p class="option-text" data-en="Graduate">Graduate</p>
                     </div>
                 </div>
-                <div class="col-md-6 mb-3">
-                    <div class="option-card" onclick="selectStatusOption(this)">
+                <div class="col-md-6">
+                    <div class="option-card w-100" onclick="selectStatusOption(this)">
                         <div class="option-icon"><i class="fas fa-laptop"></i></div>
                         <p class="option-text" data-en="Working Professional">Working Professional</p>
                     </div>
                 </div>
-                <div class="col-md-6 mb-3">
-                    <div class="option-card" onclick="selectStatusOption(this)">
+                <div class="col-md-6">
+                    <div class="option-card w-100" onclick="selectStatusOption(this)">
                         <div class="option-icon"><i class="fas fa-magic"></i></div>
                         <p class="option-text" data-en="Other">Other</p>
                     </div>
@@ -335,19 +446,22 @@
         setTimeout(showResultForm, 400);
     }
 
-    // 5. FINAL RESULT SCREEN
+    // 6. FINAL RESULT SCREEN
     function showResultForm() {
         const card = document.getElementById('quiz-card');
-        card.style.maxWidth = '950px';
+        card.style.maxWidth = '880px';
         card.style.padding = '0';
         card.style.background = 'transparent';
         card.style.boxShadow = 'none';
+        card.style.display = 'flex';
+        card.style.alignItems = 'center';
+        card.style.justifyContent = 'center';
 
         card.innerHTML = `
-            <div class="text-center py-5 bg-white rounded-4 shadow-sm" style="min-height:300px; display:flex; flex-direction:column; justify-content:center; align-items:center;">
-                <div class="spinner-border text-success mb-3" style="width: 2.5rem; height: 2.5rem;"></div>
-                <h4 class="fw-bold">Analyzing your answers...</h4>
-                <p class="text-muted">Generating your personalized roadmap...</p>
+            <div class="text-center py-4 bg-white rounded-4 shadow-sm w-100" style="min-height:250px; display:flex; flex-direction:column; justify-content:center; align-items:center;">
+                <div class="spinner-border text-success mb-2" style="width: 2rem; height: 2rem;"></div>
+                <h5 class="fw-bold">Analyzing your answers...</h5>
+                <p class="text-muted small">Generating your personalized roadmap...</p>
             </div>
         `;
 
@@ -359,27 +473,21 @@
         .then(res => res.json())
         .then(data => {
             if(!data.success) {
-                card.innerHTML = '<div class="alert alert-danger text-center">Something went wrong. Please try again.</div>';
+                card.innerHTML = '<div class="alert alert-danger text-center w-100">Something went wrong. Please try again.</div>';
                 return;
             }
 
+            card.style.display = 'block';
+            card.style.padding = '0';
+
             let tagsHTML = data.tags.map(t => `<span class="tag-pill">${t}</span>`).join('');
             let skillsHTML = data.skills.map(s => `<div class="skill-card"><i class="fas fa-check"></i> <span>${s}</span></div>`).join('');
-            const imgSrc = data.image_url ? data.image_url : 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';
 
             card.innerHTML = `
                 <div class="result-container">
-                    <div class="result-image-col">
-                        <img src="${imgSrc}" alt="Career Image">
-                        <div class="result-image-text">
-                            <h5>YOUR RESULT</h5>
-                            <h2>${data.career}</h2>
-                        </div>
-                    </div>
-
                     <div class="result-content-col">
                         <div class="badge-based-on">
-                            <i class="fas fa-magic me-2"></i> BASED ON YOUR ANSWERS
+                            <i class="fas fa-magic me-1"></i> BASED ON YOUR ANSWERS
                         </div>
                         
                         <h1 class="result-title">You are a strong fit for <span>${data.career}</span></h1>
@@ -394,7 +502,7 @@
                                 </div>
                             </div>
 
-                            <div class="mb-3">
+                            <div class="mb-2">
                                 <span class="tag-pill bg-light border-0 text-dark fw-bold">${data.matching_answers} matching answers</span>
                                 ${tagsHTML}
                             </div>
@@ -403,9 +511,8 @@
                                 ${skillsHTML}
                             </div>
 
-                            <!-- EMAIL FORM CONTAINER (This will disappear on success) -->
                             <div id="email-form-container">
-                                <div class="row mt-3">
+                                <div class="row mt-2">
                                     <div class="col-md-12 mb-2">
                                         <label class="form-label-custom">What name should we call you?</label>
                                         <input type="text" id="resultName" class="form-control form-control-custom" placeholder="Your name">
@@ -416,18 +523,17 @@
                                     </div>
                                 </div>
 
-                                <button class="btn btn-email mt-2" onclick="sendEmail('${data.career}')">
-                                    <i class="fas fa-paper-plane me-2 fs-5"></i> Send my free roadmap via Email
+                                <button class="btn btn-email mt-1" onclick="sendEmail('${data.career}')">
+                                    <i class="fas fa-paper-plane me-1"></i> Send my free roadmap via Email
                                 </button>
                             </div>
                             
-                            <!-- SUCCESS MESSAGE CONTAINER (Hidden initially) -->
                             <div id="email-success-container" style="display: none;">
-                                <div class="success-message mt-4">
-                                    <i class="fas fa-check-circle fs-3 mb-2 d-block text-success"></i>
-                                    <h5 class="mb-1 fw-bold">Roadmap Sent Successfully!</h5>
-                                    <p class="mb-0 text-sm fw-normal">We have emailed your ${data.career} roadmap. Please check your inbox (and spam folder).</p>
-                                    <p class="mt-3 mb-0 text-muted small"><i class="fas fa-spinner fa-spin me-1"></i> Redirecting to dashboard...</p>
+                                <div class="success-message mt-3">
+                                    <i class="fas fa-check-circle fs-4 mb-1 d-block text-success"></i>
+                                    <h6 class="mb-1 fw-bold">Roadmap Sent Successfully!</h6>
+                                    <p class="mb-0 text-sm fw-normal" style="font-size:0.8rem;">We have emailed your ${data.career} roadmap. Please check your inbox (and spam folder).</p>
+                                    <p class="mt-2 mb-0 text-muted small" style="font-size:0.75rem;"><i class="fas fa-spinner fa-spin me-1"></i> Redirecting to dashboard...</p>
                                 </div>
                             </div>
 
@@ -438,11 +544,11 @@
         })
         .catch(err => {
             console.error("API Error:", err);
-            card.innerHTML = `<div class="alert alert-danger text-center">Network error. Please try again.</div>`;
+            card.innerHTML = `<div class="alert alert-danger text-center w-100">Network error. Please try again.</div>`;
         });
     }
 
-    // 6. SEND EMAIL API CALL
+    // 7. SEND EMAIL API CALL
     function sendEmail(careerName) {
         const name = document.getElementById('resultName').value;
         const email = document.getElementById('resultEmail').value;
@@ -458,7 +564,7 @@
         }
 
         const btn = document.querySelector('.btn-email');
-        btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> Sending Email...';
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> Sending Email...';
         btn.disabled = true;
 
         fetch('/api/send-roadmap-email/', {
@@ -476,26 +582,23 @@
         .then(res => res.json())
         .then(data => {
             if(data.success) {
-                // Hide the form
                 document.getElementById('email-form-container').style.display = 'none';
-                // Show the success message
                 document.getElementById('email-success-container').style.display = 'block';
 
-                // Wait 3 seconds (3000ms) and then redirect to dashboard
                 setTimeout(() => {
                     window.location.href = '/dashboard/';
                 }, 3000);
 
             } else {
                 alert("❌ Error: " + data.error);
-                btn.innerHTML = '<i class="fas fa-paper-plane me-2 fs-5"></i> Send my free roadmap via Email';
+                btn.innerHTML = '<i class="fas fa-paper-plane me-1"></i> Send my free roadmap via Email';
                 btn.disabled = false;
             }
         })
         .catch(err => {
             console.error(err);
             alert("Network error. Please try again.");
-            btn.innerHTML = '<i class="fas fa-paper-plane me-2 fs-5"></i> Send my free roadmap via Email';
+            btn.innerHTML = '<i class="fas fa-paper-plane me-1"></i> Send my free roadmap via Email';
             btn.disabled = false;
         });
     }

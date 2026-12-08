@@ -187,14 +187,32 @@ MEDIA_URL  = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
 
+# EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+# EMAIL_HOST = 'smtp.gmail.com'
+# EMAIL_PORT = 587
+# EMAIL_USE_TLS = True
+# EMAIL_HOST_USER = 'ebinbabu4444@gmail.com'
+# # Password now read from environment variable (Render → Environment tab)
+# EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
+# DEFAULT_FROM_EMAIL = 'ebinbabu4444@gmail.com'
+
+
+# ------------------------------------------------ with App password ---------------------------
+
+
+# settings.py
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 EMAIL_HOST_USER = 'ebinbabu4444@gmail.com'
-# Password now read from environment variable (Render → Environment tab)
-EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
+# Do not use your Gmail login password! Enter the 16-digit App Password generated above
+EMAIL_HOST_PASSWORD = 'iqrv toau pimv tqpj' 
 DEFAULT_FROM_EMAIL = 'ebinbabu4444@gmail.com'
+
+
+
+
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field

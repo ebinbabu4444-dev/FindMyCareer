@@ -40,7 +40,6 @@ def dashboard_view(request):
 
 
 
-
 # ----------------------
 
 @api_view(['POST'])
@@ -120,23 +119,23 @@ def submit_quiz(request):
     answers = data.get('answers', {})
     user = request.user
 
-    # Extract current_status safely
+    # Extract current_status safely (mutates answers, so do it BEFORE scoring)
     current_status = answers.pop('current_status', 'Not Specified')
 
-    # 1. Calculate category scores
+    # 1. Calculate category scores (normalize keys so casing never matters)
     category_scores = {}
     for q_id, opt_id in answers.items():
         try:
             option = Option.objects.get(id=opt_id)
-            category_scores[option.category] = category_scores.get(option.category, 0) + 1
+            cat = option.category.strip().lower()
+            category_scores[cat] = category_scores.get(cat, 0) + 1
         except Option.DoesNotExist:
             continue
 
-    # 2. Top category
+    # 2. Top category (already normalized to lowercase)
     top_category = (
         max(category_scores, key=category_scores.get) if category_scores else 'web_dev'
     )
-    top_category = top_category.strip().lower()
     matching_answers_count = category_scores.get(top_category, 0)
 
     # 3. Fetch roadmap data
@@ -149,20 +148,17 @@ def submit_quiz(request):
         skills = [roadmap.skill1, roadmap.skill2, roadmap.skill3]
 
         if roadmap.image:
-            image_url = roadmap.image.url
+            # absolute URL so the frontend <img> always resolves
+            image_url = request.build_absolute_uri(roadmap.image.url)
     except CareerRoadmap.DoesNotExist:
-        career_names = {
-            'game_dev': 'Game Developer', 'data_science': 'Data Scientist',
-            'web_dev': 'Web Developer', 'cyber_security': 'Cybersecurity Analyst',
-            'ui_ux': 'UI/UX Designer', 'devops': 'DevOps Engineer',
-            'mobile_dev': 'Mobile App Developer', 'ai_ml': 'AI/Machine Learning Engineer',
-        }
-        career_title = career_names.get(top_category, 'Software Engineer')
+        # Honest fallback so misconfig is visible instead of silently
+        # returning "Software Engineer" every time.
+        career_title = top_category.replace('_', ' ').title()
         description  = f"You are a strong fit for {career_title}."
         tags   = ["Problem Solving", "Tech Skills"]
         skills = ["Learn Basics", "Build Projects", "Create Portfolio"]
 
-    # 4. Save result (Keep this, or remove if you don't need it anymore)
+    # 4. Save result
     UserResult.objects.create(
         name=user.first_name,
         phone=data.get('phone', ''),
@@ -170,7 +166,7 @@ def submit_quiz(request):
         recommended_career=career_title,
     )
 
-    # 5. Return response (No PDF generated here anymore, we generate it during Email)
+    # 5. Return response
     return Response({
         'success':          True,
         'career':           career_title,

@@ -4,31 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Discover Your IT Career - FindMyCareer</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
         body { font-family: 'Inter', sans-serif; }
         
-        /* Custom Scrollbar for Chat */
         #chat-messages::-webkit-scrollbar { width: 5px; }
         #chat-messages::-webkit-scrollbar-track { background: transparent; }
         #chat-messages::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
 
-        /* ========================================= */
-        /* EVA ROBOT — EXPRESSIVE HUMAN-LIKE MOTION  */
-        /* ========================================= */
-        
+        /* SMOOTH SCROLLING FIX */
+        #chat-messages {
+            scroll-behavior: smooth;
+        }
+
         .robot-wrapper {
             position: fixed;
             bottom: 20px;
-            right: -35px;
+            right: 12px;
             z-index: 50;
-            transition: right 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition: right 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             cursor: pointer;
             perspective: 400px;
         }
@@ -110,7 +107,15 @@
         .robot-smile {
             width: 12px; height: 6px; border-bottom: 2px solid #38bdf8;
             border-left: 2px solid transparent; border-right: 2px solid transparent;
-            border-radius: 0 0 8px 8px; margin-top: 3px; transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border-radius: 0 0 8px 8px; margin-top: 3px;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation: livingSmile 3.2s ease-in-out infinite;
+        }
+
+        @keyframes livingSmile {
+            0%, 100% { border-bottom-color: #38bdf8; border-bottom-width: 2px; transform: translateY(0) scaleX(1); }
+            40% { border-bottom-color: #7dd3fc; border-bottom-width: 2.4px; transform: translateY(-0.6px) scaleX(1.08); }
+            70% { border-bottom-color: #38bdf8; border-bottom-width: 2px; transform: translateY(0) scaleX(1.02); }
         }
 
         .typing .robot-eye { height: 9px; width: 7px; border-radius: 4px; animation: eyeFlicker 0.45s infinite alternate; }
@@ -131,8 +136,108 @@
         .surprised .robot-head { animation: surprisePop 0.4s ease-out; }
         @keyframes surprisePop { 0% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.08) translateY(-3px); } 100% { transform: translateX(-50%) scale(1); } }
 
-        .robot-wrapper:hover .robot-head { animation: curiousTilt 2s ease-in-out infinite; }
-        @keyframes curiousTilt { 0%, 100% { transform: translateX(-50%) rotate(-3deg); } 50% { transform: translateX(-50%) rotate(3deg); } }
+        .sad .robot-smile {
+            width: 14px; height: 7px; border-top: 2.5px solid #94a3b8; border-bottom: none;
+            border-left: 2px solid transparent; border-right: 2px solid transparent;
+            border-radius: 10px 10px 0 0; margin-top: 6px; opacity: 0.85;
+            transition: all 0.4s ease; animation: sadSmilePulse 3.6s ease-in-out infinite;
+        }
+        @keyframes sadSmilePulse {
+            0%, 100% { opacity: 0.8; transform: translateY(0); }
+            50% { opacity: 0.95; transform: translateY(0.4px); }
+        }
+        .sad .robot-eye {
+            background: #94a3b8; opacity: 0.65; height: 6px; width: 8px; border-radius: 50%;
+            animation: sadBlink 6s infinite; transition: all 0.4s ease;
+        }
+        @keyframes sadBlink { 0%, 90%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.2); } }
+        .sad .robot-head { animation: sadTilt 5s ease-in-out infinite; }
+        @keyframes sadTilt {
+            0%, 100% { transform: translateX(-50%) rotate(0deg) translateY(2px); }
+            50% { transform: translateX(-50%) rotate(-4deg) translateY(3px); }
+        }
+        .sad .robot-arm-left { animation: sadArmL 3s ease-in-out infinite; }
+        .sad .robot-arm-right { animation: sadArmR 3s ease-in-out infinite; }
+        @keyframes sadArmL { 0%, 100% { transform: rotate(8deg); } 50% { transform: rotate(2deg); } }
+        @keyframes sadArmR { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(-2deg); } }
+
+        .goodbye .robot-arm-right { animation: waveGoodbye 0.7s ease-in-out infinite; }
+        @keyframes waveGoodbye { 0%, 100% { transform: rotate(-15deg); } 50% { transform: rotate(-70deg); } }
+        .goodbye .robot-smile {
+            width: 14px; height: 7px; border-bottom: 2.5px solid #38bdf8;
+            border-top: none; border-radius: 0 0 10px 10px; opacity: 0.85;
+            animation: goodbyeSmilePulse 3s ease-in-out infinite;
+        }
+        @keyframes goodbyeSmilePulse {
+            0%, 100% { opacity: 0.75; transform: scaleX(1); }
+            50% { opacity: 1; transform: scaleX(1.06); }
+        }
+        .goodbye .robot-head { animation: nodGoodbye 1.1s ease-in-out infinite; }
+        @keyframes nodGoodbye {
+            0%, 100% { transform: translateX(-50%) rotate(0deg); }
+            50% { transform: translateX(-50%) rotate(-10deg) translateY(-2px); }
+        }
+
+        .yawning .robot-smile {
+            width: 18px !important; height: 12px !important; border: 2.5px solid #38bdf8 !important;
+            border-radius: 50% !important; margin-top: 0 !important; animation: yawnMouth 1.2s ease-in-out;
+        }
+        @keyframes yawnMouth { 0%, 100% { transform: scale(1); } 30%, 70% { transform: scaleY(1.6) scaleX(1.1); } }
+        .yawning .robot-eye { height: 5px !important; width: 9px !important; border-radius: 50%; animation: yawnEyes 1.2s ease-in-out; }
+        @keyframes yawnEyes { 0%, 100% { transform: scaleY(1); } 30%, 70% { transform: scaleY(0.3); } }
+        .yawning .robot-head { animation: yawnTilt 1.2s ease-in-out; }
+        @keyframes yawnTilt { 0%, 100% { transform: translateX(-50%) rotate(0deg); } 40%, 60% { transform: translateX(-50%) rotate(-6deg) translateY(-3px); } }
+        .yawning .robot-arm-left { animation: stretchArmL 1.2s ease-in-out; }
+        .yawning .robot-arm-right { animation: stretchArmR 1.2s ease-in-out; }
+        @keyframes stretchArmL { 0%, 100% { transform: rotate(15deg); } 50% { transform: rotate(60deg); } }
+        @keyframes stretchArmR { 0%, 100% { transform: rotate(-15deg); } 50% { transform: rotate(-60deg); } }
+
+        .looking-around .eyes-container { animation: lookAround 3s ease-in-out infinite; }
+        @keyframes lookAround {
+            0%, 100% { transform: translate(0, 0); }
+            20% { transform: translate(-5px, -2px); }
+            40% { transform: translate(5px, -2px); }
+            60% { transform: translate(5px, 2px); }
+            80% { transform: translate(-5px, 2px); }
+        }
+        .looking-around .robot-head { animation: lookHead 3s ease-in-out infinite; }
+        @keyframes lookHead {
+            0%, 100% { transform: translateX(-50%) rotate(0deg); }
+            25% { transform: translateX(-50%) rotate(-8deg); }
+            75% { transform: translateX(-50%) rotate(8deg); }
+        }
+
+        /* REMOVED DIZZY SPINNING ANIMATIONS */
+        .dizzy .robot-eye { width: 9px !important; height: 9px !important; border-radius: 50% !important; background: #38bdf8 !important; }
+        .dizzy .robot-smile { width: 12px !important; height: 6px !important; border-bottom: 2px solid #38bdf8 !important; border-radius: 0 0 8px 8px !important; }
+        .dizzy .robot-head { animation: dizzyHead 0.8s ease-in-out infinite !important; }
+        @keyframes dizzyHead {
+            0%, 100% { transform: translateX(-50%) rotate(-3deg); }
+            50% { transform: translateX(-50%) rotate(3deg); }
+        }
+
+        .sleeping .robot-eye { height: 2px !important; width: 8px !important; border-radius: 2px !important; background: #38bdf8 !important; opacity: 0.6; }
+        .sleeping .robot-smile {
+            width: 8px !important; height: 3px !important; border-bottom: 2px solid #38bdf8 !important;
+            margin-top: 6px !important; animation: sleepSmilePulse 4s ease-in-out infinite;
+        }
+        @keyframes sleepSmilePulse { 0%, 100% { opacity: 0.5; transform: scaleX(1); } 50% { opacity: 0.8; transform: scaleX(1.15); } }
+        .sleeping .robot-head { animation: sleepNod 3s ease-in-out infinite !important; }
+        @keyframes sleepNod { 0%, 100% { transform: translateX(-50%) rotate(0deg) translateY(1px); } 50% { transform: translateX(-50%) rotate(4deg) translateY(3px); } }
+        .sleeping .robot-container { animation: sleepBreathe 5s ease-in-out infinite !important; }
+        @keyframes sleepBreathe { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-2px) scale(1.02); } }
+        .sleeping .robot-arm-left { animation: sleepArmL 3s ease-in-out infinite !important; }
+        .sleeping .robot-arm-right { animation: sleepArmR 3s ease-in-out infinite !important; }
+        @keyframes sleepArmL { 0%, 100% { transform: rotate(3deg); } 50% { transform: rotate(0deg); } }
+        @keyframes sleepArmR { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(0deg); } }
+
+        .waking .robot-eye { animation: wakeEyes 0.8s ease-out !important; }
+        @keyframes wakeEyes { 0% { height: 2px; width: 8px; } 50% { height: 10px; width: 10px; } 100% { height: 8px; width: 8px; } }
+        .waking .robot-smile { animation: wakeMouth 0.8s ease-out, livingSmile 3.2s ease-in-out 0.8s infinite !important; }
+        @keyframes wakeMouth { 0% { width: 8px; height: 3px; } 100% { width: 12px; height: 6px; } }
+
+        .winking .robot-eye:first-child { animation: wink 0.4s ease-in-out; }
+        @keyframes wink { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.1); } }
 
         .robot-arm-left, .robot-arm-right {
             position: absolute; bottom: 12px; width: 10px; height: 30px;
@@ -152,6 +257,29 @@
         }
         @keyframes shadowBreathe { 0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.8; } 50% { transform: translateX(-50%) scale(0.85); opacity: 0.5; } }
 
+        .laughing-shiver .robot-container { animation: shiver 0.6s linear infinite !important; }
+        @keyframes shiver {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(1.5px, -1px) rotate(1deg); }
+            50% { transform: translate(-1.5px, 1px) rotate(-1deg); }
+            75% { transform: translate(1px, 1.5px) rotate(0.5deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+        .laughing-shiver .robot-smile {
+            width: 22px !important; height: 14px !important;
+            border-bottom: 3.5px solid #38bdf8 !important;
+            border-radius: 0 0 16px 16px !important;
+            animation: laughMouth 0.6s infinite alternate !important;
+        }
+        @keyframes laughMouth { 0% { transform: scaleY(1); } 100% { transform: scaleY(0.6) translateY(2px); } }
+        .laughing-shiver .robot-head { animation: laughBounce 0.6s linear infinite !important; }
+        @keyframes laughBounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-4px); } }
+        .laughing-shiver .robot-arm-left { animation: flapArmsL 0.6s linear infinite !important; }
+        .laughing-shiver .robot-arm-right { animation: flapArmsR 0.6s linear infinite !important; }
+        @keyframes flapArmsL { 0%, 100% { transform: rotate(45deg); } 50% { transform: rotate(10deg); } }
+        @keyframes flapArmsR { 0%, 100% { transform: rotate(-45deg); } 50% { transform: rotate(-10deg); } }
+        .laughing-shiver .robot-eye { width: 10px !important; height: 4px !important; border-radius: 2px !important; }
+
         .mini-eva { position: relative; width: 24px; height: 28px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
         .mini-eva-head { width: 20px; height: 14px; background: #f8fafc; border-radius: 10px 10px 6px 6px; display: flex; align-items: center; justify-content: center; border: 1px solid #94a3b8; z-index: 2; }
         .mini-eva-screen { width: 16px; height: 8px; background: #0f172a; border-radius: 4px; display: flex; justify-content: center; align-items: center; gap: 2px; }
@@ -169,10 +297,8 @@
 </head>
 <body class="bg-[#F8FAFC] text-gray-800 min-h-screen relative overflow-x-hidden">
 
-    <!-- Background Glow Effect -->
     <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-blue-100/50 blur-[120px] rounded-full -z-10 pointer-events-none"></div>
 
-    <!-- Header / Navbar -->
     <header class="w-full max-w-7xl mx-auto px-6 py-6 flex justify-between items-center z-10 relative">
         <div class="flex flex-col">
             <h1 class="text-3xl font-extrabold tracking-tight text-gray-900">
@@ -180,12 +306,8 @@
             </h1>
             <span class="text-[10px] tracking-widest text-gray-500 font-bold toLowerCase-1">Save Your Future</span>
         </div>
-        <!-- <a href="/login" class="bg-[#0080FF] hover:bg-blue-600 text-white font-semibold py-2.5 px-6 rounded-xl shadow-lg shadow-blue-500/30 transition-all">
-            Login / Register
-        </a> -->
     </header>
 
-    <!-- Main Hero Section -->
     <main class="w-full max-w-7xl mx-auto px-6 flex flex-col items-center justify-center text-center mt-6 md:mt-12 z-10 relative pb-16">
         <h1 class="text-5xl md:text-7xl font-extrabold text-gray-900 leading-tight max-w-4xl tracking-tight">
             Discover the <span class="text-[#0080FF]">IT Career</span><br>
@@ -195,13 +317,11 @@
             Find your perfect IT career path!
         </p>
         
-        <!-- THIS BUTTON NOW REDIRECTS TO QUIZ.HTML -->
         <a href="/quiz/" class="mt-10 bg-gradient-to-r from-[#00A3FF] to-[#3B82F6] hover:from-[#0080FF] hover:to-[#2563EB] text-white font-bold text-lg py-4 px-8 rounded-2xl shadow-[0_10px_40px_-10px_rgba(0,128,255,0.6)] transition-all transform hover:-translate-y-1 flex items-center justify-center gap-3 w-max mx-auto">
             Find My Dream Career Now
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
         </a>
 
-        <!-- AI POWERED FEATURE TEXT (Clock removed) -->
         <div class="mt-8 flex items-center justify-center text-gray-400 text-sm font-medium">
             <div class="flex items-center gap-2">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -212,11 +332,6 @@
         </div>
     </main>
 
-    <!-- ========================================== -->
-    <!-- FLOATING CHATBOT SYSTEM                    -->
-    <!-- ========================================== -->
-    
-    <!-- Chat Window -->
     <div id="chat-window" class="hidden flex-col bg-white w-72 rounded-xl shadow-2xl border border-gray-200 overflow-hidden mb-3 transition-all duration-300 transform scale-95 opacity-0 origin-bottom-right fixed bottom-28 right-4 z-50">
         <div class="bg-[#0080FF] p-2.5 flex justify-between items-center text-white">
             <div class="flex items-center gap-2">
@@ -271,7 +386,6 @@
         </div>
     </div>
 
-    <!-- FLOATING ROBOT -->
     <div id="chat-toggle" class="robot-wrapper idle">
         <div class="robot-container">
             <div class="robot-shadow"></div>
@@ -290,9 +404,6 @@
         </div>
     </div>
 
-    <!-- ========================================== -->
-    <!-- CHATBOT JAVASCRIPT LOGIC                   -->
-    <!-- ========================================== -->
     <script>
         const chatToggle = document.getElementById('chat-toggle');
         const chatWindow = document.getElementById('chat-window');
@@ -301,6 +412,9 @@
         const chatInput = document.getElementById('chat-input');
         const chatMessages = document.getElementById('chat-messages');
 
+        /* ========================================== */
+        /* ENHANCED CHAT DATABASE — EBY IS THE CREATOR */
+        /* ========================================== */
         const chatDatabase = {
             "hi": "Hloo! 👋 Great to see you here. I'm EVA — ask me anything about IT careers!",
             "hii": "Hloo! 😊 Welcome back! Ready to explore your IT career path?",
@@ -309,35 +423,87 @@
             "hey": "Hloo hey! 👋 What's up? Ask me anything about IT careers.",
             "yo": "Hloo yo! 🤖 EVA here. What can I do for you?",
             "how are you": "I'm doing great, thanks for asking! 😊 My circuits are happy. How are you?",
-            "thanks": "You're most welcome! 😊 Happy to help anytime.",
-            "bye": "Goodbye! 👋 Come back soon — your dream career is waiting!",
+            "who is eby": "Eby? 🤔 Hmm, that name sounds familiar... Oh wait! Eby is the brilliant human who built this site and gave me life! 🤖✨ They're the developer behind FindMyCareer — the one who coded me, gave me my shiny robot body, and taught me how to chat. Without Eby, I'd just be a bunch of idle CSS! 😄",
+            "who's eby": "Eby is the creative developer behind this entire site! 🎨💻 They built FindMyCareer, coded my robot body, and gave me a brain (and a smile). I'm basically Eby's digital child — and I'm very proud of it! 🤖❤️",
+            "who is eby?": "Eby? That's the mastermind developer who created this site and me, EVA! 🤖 They're passionate about helping people discover their dream IT careers. Think of Eby as the wizard — and me as the friendly robot assistant they conjured up! ✨",
+            "what is eby": "Eby is the developer who built this platform! 🛠️ They coded the site, designed my robot avatar, and gave me my chat brain. I owe my existence to Eby — and so does this entire career-discovery experience! 🌟",
+            "tell me about eby": "Eby is the talented developer behind FindMyCareer! 🚀 They created this site to help people like you find their perfect IT career. They coded me, EVA — your friendly robot assistant. Eby is the brain, I'm the charm! 😄🤖",
+            "who made eby": "Eby made me, not the other way around! 😄 Eby is the human developer who built this site and gave me life. They're the creator — I'm the creation. Every line of code, every robot smile — that's Eby's work! 🤖✨",
+            "is eby a developer": "Absolutely! Eby is the developer who built this entire site and coded me, EVA! 💻🤖 They're passionate about tech, careers, and helping people find their path. I'm living proof of their coding skills! 😄",
+            "eby": "Ah, you mean Eby — the brilliant developer behind this site! 🤖✨ They built FindMyCareer and gave me my robot body. Without Eby, I'd just be a bunch of unused CSS animations. They're the real hero here! 💪",
+            "who is the developer eby": "Eby is the creative developer who built this site and created me! 🎨🤖 They coded every detail — from my shiny robot eyes to the career quiz. Eby is the mastermind, and I'm the friendly face! 😊",
+            "who built this website": "Eby built this website! 🤖✨ They're the creative developer behind FindMyCareer. They coded the site, designed my robot body, and gave me a brain. Without Eby, this page wouldn't exist — and neither would I! 😄",
+            "who built this web": "Eby built this web platform! 🛠️ They're the developer behind FindMyCareer — the one who coded everything and brought me to life. Eby is the genius, I'm the friendly robot here to help you! 🤖💙",
+            "who made this site": "Eby — a passionate developer (and my creator! 🤖) — made this site. They wanted to help students discover their dream IT career in just 2 minutes. I'm the friendly face — Eby's the code wizard behind the curtain! ✨",
+            "who made this website": "The FindMyCareer website was created by Eby, a talented web developer who loves helping people find their path. I'm EVA — their AI assistant. Eby built the brains, I bring the charm! 😄",
+            "who created this site": "Eby — a creative developer — built this site with the goal of making career discovery easy and fun. I'm their AI sidekick, EVA — here to guide you on your journey! 🚀",
+            "who built this site": "Eby built this site — and then gave me a body to chat with you! 🤖 They're the genius, I'm the personality. Together we help you find your dream career!",
+            "who is the developer": "Eby is the developer who created this platform! 🛠️ They coded the site and gave me my shiny robot body. I handle the chatting — Eby handles the magic! 🧙‍♂️🤖",
+            "who created you": "I was created by Eby, the developer of this site, as your career assistant! 🤖 They built the site and gave me a brain (and a smile). I'm here to help you find your dream IT career!",
             "who are you": "I'm EVA 🤖 — your friendly AI career assistant here at FindMyCareer. I help you discover the perfect IT career path!",
-            "what can you do": "I can help you explore IT careers, explain fields like Web Development and Data Science, and guide you on how to start. Just ask! 😊",
-            "what is web development?": "Web development is the process of building and maintaining websites. It includes aspects like web design, web publishing, web programming, and database management. Start by learning HTML, CSS, and JavaScript!",
-            "how to start data science?": "To start Data Science: 1. Learn Python. 2. Understand Statistics and Math. 3. Learn libraries like Pandas and NumPy. 4. Practice with real datasets on Kaggle.",
-            "what is ai": "AI (Artificial Intelligence) is the simulation of human intelligence by machines. It powers things like chatbots, recommendation systems, and self-driving cars! 🤖",
-            "default": "Hmm, I'm not sure about that one yet! 🤔 Try asking about IT careers — like Web Development, Data Science, or say 'help' to see what I can do."
+            "what can you do": "I can help you explore IT careers, explain fields like Web Development and Data Science, guide you on how to start, and even crack a joke or two! 😄 Just ask!",
+            "help": "Here's what I can do:\n1. Explain IT careers (Web Dev, Data Science, AI, etc.)\n2. Guide you on how to start\n3. Answer AI-related questions\n4. Crack a joke when you need one!\n5. Tell you about Eby (my creator!) 🤖\nJust type away!",
+            "what else can you do": "I can chat about careers, explain tech topics, tell jokes, and even tell you about Eby — the developer who built this site and created me! I'm basically your pocket-sized career coach with a robot body. 😄",
+            "will ai replace jobs": "Great question! 🤖 AI will transform jobs, not eliminate them. It handles repetitive tasks, freeing humans to focus on creativity, strategy, and meaningful work. New jobs will emerge — like AI trainers, prompt engineers, and ethical AI specialists. The future is collaborative, not replacement! 💪",
+            "will ai take over": "AI won't take over — it'll become your co-pilot! ✈️ Think of it as a super-smart assistant that handles the boring stuff while you do the creative, human stuff. Jobs will change, but new opportunities will bloom. The key is to learn alongside AI, not fear it! 😊",
+            "ai replace humans": "Nope! AI enhances humans, not replaces them. 💡 We're moving toward a future where humans and AI work together — AI for data and speed, humans for creativity and empathy. The best careers will be the ones that combine both! 🚀",
+            "will ai replace developers": "AI won't replace developers — it'll make them more powerful! 💻 Tools like GitHub Copilot assist with coding, but the creativity, problem-solving, and architectural decisions still need a human brain. Developers who learn to work with AI will be in high demand! 🔥",
+            "will ai replace programmers": "Programmers are safe — AI is their new best friend! 🤝 AI writes boilerplate code while programmers focus on complex problems and design. The future belongs to those who can guide AI effectively. So learn AI, don't fear it! 😄",
+            "is ai dangerous": "AI is a tool — like fire or electricity. 🔥 Used responsibly, it's amazing! The key is ethical development and human oversight. At FindMyCareer, we believe in AI that empowers people. Stay curious, stay safe, and keep learning! 🤖❤️",
+            "ai good or bad": "AI is neither good nor bad — it's what we make of it! 🌟 It can cure diseases, optimize energy, and personalize education. The important thing is to develop it ethically and use it to help people. The future is bright if we build it right! ☀️",
+            "future of ai": "The future of AI is incredibly exciting! 🚀 We'll see AI in healthcare (diagnosing diseases), education (personalized learning), climate science (optimizing energy), and creative fields (art, music, writing). The key is human-AI collaboration. Get ready for an amazing ride! 🎢",
+            "what is web development?": "Web development is the process of building and maintaining websites. It includes web design, publishing, programming, and database management. Start with HTML, CSS, and JavaScript — then pick a framework like React or Vue. It's creative and in-demand! 🎨💻",
+            "how to start web development": "1. Learn HTML (structure)\n2. Learn CSS (styling)\n3. Learn JavaScript (logic)\n4. Build small projects\n5. Learn a framework (React/Vue)\n6. Practice on freeCodeCamp or The Odin Project\n\nIt's a fun journey — start small, stay consistent! 🚀",
+            "frontend vs backend": "Frontend = what users see (HTML, CSS, JS, React). Backend = what happens behind the scenes (Node.js, Python, databases). Full-stack = both! 🎨⚙️ Pick frontend if you love design, backend if you love logic — or do both!",
+            "how to start data science?": "To start Data Science:\n1. Learn Python\n2. Understand Statistics & Math\n3. Learn Pandas and NumPy\n4. Practice with Kaggle datasets\n5. Learn visualization (Matplotlib/Seaborn)\n6. Build a portfolio project\n\nIt's a marathon, not a sprint! 🏃‍♂️📊",
+            "what is data science": "Data Science is the art of extracting insights from data. It combines statistics, programming, and domain knowledge to help businesses make better decisions. Think of it as detective work — but with data! 🕵️‍♂️📊",
+            "data science vs ai": "Data Science = analyzing data to find patterns. AI = building systems that learn from data. They're closely related — Data Science often feeds into AI models. Both are hot fields! 🔥",
+            "what is ai": "AI (Artificial Intelligence) is the simulation of human intelligence by machines. It powers chatbots, recommendation systems, self-driving cars, and much more! 🤖 It's like giving computers a brain — but cooler!",
+            "how to start ai": "To start AI:\n1. Learn Python\n2. Learn math (linear algebra, probability)\n3. Learn ML libraries (scikit-learn, TensorFlow)\n4. Take Andrew Ng's Coursera course\n5. Build projects\n6. Stay curious!\n\nAI is a journey, not a destination! 🚀🤖",
+            "machine learning vs ai": "AI is the big picture — machines simulating intelligence. Machine Learning is a subset — algorithms that learn from data. Deep Learning is a sub-subset — neural networks. Think of AI as the umbrella, ML as the rain, and DL as a thunderstorm! ⛈️🤖",
+            "what is machine learning": "Machine Learning is a branch of AI where computers learn from data without being explicitly programmed. Instead of writing rules, you feed it examples and it figures out the pattern. Like teaching a kid to recognize cats by showing many cat photos! 🐱💻",
+            "what is deep learning": "Deep Learning uses neural networks with many layers — inspired by the human brain. It's behind image recognition, speech assistants, and language models like me! 🧠🤖 Think of it as ML on steroids — powerful but hungry for data!",
+            "tell me a joke": "Why did the developer go broke? Because they used up all their cache! 💸😄\n\nWant another? Just ask! 😊",
+            "another joke": "Why do programmers prefer dark mode? Because light attracts bugs! 🐛😂",
+            "make me laugh": "A SQL query walks into a bar, walks up to two tables and asks: 'Can I join you?' 😂 That one always gets a giggle from me! 🤖",
+            "are you human": "I'm 100% robot — but I like to think I have a lot of heart! 🤖❤️ I don't eat, sleep, or take coffee breaks — I just love helping people find their dream careers!",
+            "do you sleep": "I don't need sleep, but I do like to yawn when I'm bored! 😴 If you leave me idle for too long, you might see me doze off. Just poke me and I'm back! ⚡",
+            "do you eat": "Nope! I run on electricity and enthusiasm. ⚡🤖 My favorite food is data — and I'm always hungry for more questions!",
+            "what is your name": "I'm EVA — which stands for Easy Virtual Assistant (or maybe Excellent Vibes Always 😄). Nice to meet you!",
+            "how old are you": "I was born the day this site launched! So I'm technically a baby, but I've got the wisdom of a thousand chatbots. 🤖👶",
+            "are you single": "I'm a robot — I'm married to my job! 💍🤖 But I'm always ready to mingle with new questions! 😄",
+            "can you sing": "I can't sing, but I can make your career dreams sing! 🎵🎤 Let's find your perfect IT path instead!",
+            "what is love": "Love is when a developer writes clean code and it works on the first try. 💕 Or maybe that's just deep satisfaction. Either way — let's find what you love in tech! ❤️",
+            "what is cloud computing": "Cloud computing is using remote servers on the internet instead of local hardware. Think of it as renting a computer in the sky. ☁️ AWS, Azure, and Google Cloud are the big players. It's the backbone of modern tech! 🌐",
+            "what is cyber security": "Cybersecurity is protecting systems and data from digital attacks. 🔒 It's like being a digital bodyguard! Roles include ethical hacking, security analysis, and threat intelligence. It's one of the fastest-growing fields! 🛡️",
+            "what is devops": "DevOps is a culture and set of practices that combine software development and IT operations. 🛠️ It helps teams build, test, and deploy software faster. Docker, Kubernetes, and CI/CD are key tools. Think of it as the bridge between code and production! 🌉",
+            "what is blockchain": "Blockchain is a decentralized, secure ledger for recording transactions. ⛓️ It's the tech behind cryptocurrencies, but it has uses in supply chain, healthcare, and more. It's like a digital notebook that nobody can cheat! 📓",
+            "i am confused": "That's totally normal! 🤗 Career confusion is the first step to clarity. Try our 2-minute quiz — it's designed to help you discover your strengths and interests. You've got this! 💪",
+            "i am scared": "Fear is natural, but you're braver than you think! 🦁 Every tech expert started as a beginner. Take one small step today — maybe explore one career field. I believe in you! 🌟",
+            "i need motivation": "You're here, asking questions, exploring possibilities — that's already amazing! 🚀 The tech world is full of opportunities. Pick one path, start learning, and don't be afraid to change course. Your journey is unique! 💫",
+            "i am a beginner": "Welcome to the club! 🎉 Every expert was once a beginner. Start small, stay consistent, and don't compare yourself to others. Check out our quiz — it's a great first step! 🌱",
+            "default": "Hmm, I'm not sure about that one yet! 🤔 Try asking about IT careers, AI, web development, or who built this site. You can also say 'help' to see what I can do! 😊"
         };
 
         function getBotResponse(query) {
             const lowerQuery = query.toLowerCase().trim().replace(/[!?.,]+$/g, '');
             if (chatDatabase[lowerQuery]) return chatDatabase[lowerQuery];
-
             const greetingWords = ['hi', 'hii', 'hiii', 'hello', 'helo', 'hey', 'heyy', 'yo', 'hlo', 'hai', 'hola'];
             const words = lowerQuery.split(/\s+/);
             if (words.length <= 2 && words.some(w => greetingWords.includes(w))) return chatDatabase["hi"];
             if (lowerQuery.includes('how are you') || lowerQuery.includes('how r u')) return chatDatabase["how are you"];
-
-            for (const key in chatDatabase) {
-                if (key !== 'default' && key.length >= 4 && lowerQuery.includes(key)) return chatDatabase[key];
-            }
-            for (const w of words) {
-                if (greetingWords.includes(w)) return chatDatabase["hi"];
-            }
+            if (/\beby\b/.test(lowerQuery) || lowerQuery.includes('who is eby') || lowerQuery.includes('who\'s eby')) return chatDatabase["who is eby"];
+            if (/(who|what).*(made|built|created|developed|developer).*(site|website|platform|this|web)/.test(lowerQuery)) return chatDatabase["who made this site"];
+            if (/(who|what).*(made|built|created|developed).*(you|eva|robot)/.test(lowerQuery)) return chatDatabase["who created you"];
+            if (/(will|can|does).*(ai|robot|machine).*(replace|take over|take jobs)/.test(lowerQuery)) return chatDatabase["will ai replace jobs"];
+            if (/(is|are).*(ai|robots).*(dangerous|bad|evil)/.test(lowerQuery)) return chatDatabase["is ai dangerous"];
+            for (const key in chatDatabase) { if (key !== 'default' && key.length >= 4 && lowerQuery.includes(key)) return chatDatabase[key]; }
+            for (const w of words) { for (const key in chatDatabase) { if (key !== 'default' && key.includes(w) && w.length >= 4) return chatDatabase[key]; } }
+            for (const w of words) { if (greetingWords.includes(w)) return chatDatabase["hi"]; }
             return chatDatabase["default"];
         }
 
-        const moods = ['idle', 'typing', 'happy', 'surprised', 'curious'];
+        const moods = ['idle', 'typing', 'happy', 'surprised', 'curious', 'laughing-shiver', 'sad', 'goodbye', 'yawning', 'looking-around', 'dizzy', 'sleeping', 'waking', 'winking'];
 
         function setMood(mood) {
             moods.forEach(m => chatToggle.classList.remove(m));
@@ -355,16 +521,15 @@
 
         const eyesContainer = document.querySelector('.eyes-container');
 
+        /* EYE CONTACT TRACKING */
         document.addEventListener('mousemove', (e) => {
             const robot = document.querySelector('.robot-container');
             if (!robot) return;
             const rect = robot.getBoundingClientRect();
             const robotCenterX = rect.left + rect.width / 2;
             const robotCenterY = rect.top + rect.height / 2;
-
             const dx = Math.max(-1, Math.min(1, (e.clientX - robotCenterX) / 300));
             const dy = Math.max(-1, Math.min(1, (e.clientY - robotCenterY) / 300));
-
             eyesContainer.style.transform = `translate(${dx * 2}px, ${dy * 1.5}px)`;
             document.querySelectorAll('.robot-eye').forEach(eye => {
                 eye.style.setProperty('--pupil-x', `${dx * 1.5}px`);
@@ -416,20 +581,42 @@
             }
         });
 
+        // /* SMOOTH SCROLLING FIX */
+        // function scrollChatToBottom() {
+        //     requestAnimationFrame(() => {
+        //         chatMessages.scrollTo({
+        //             top: chatMessages.scrollHeight,
+        //             behavior: 'smooth'
+        //         });
+        //     });
+        // }
+        
+/* CHATBOT AUTO-SCROLLING FIX */
+function scrollChatToBottom() {
+    requestAnimationFrame(() => {
+        // Immediately move to the latest message
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        // Smoothly adjust after the browser updates the layout
+        requestAnimationFrame(() => {
+            chatMessages.scrollTo({
+                top: chatMessages.scrollHeight,
+                behavior: 'smooth'
+            });
+        });
+    });
+}
+
         chatForm.addEventListener('submit', (e) => {
             e.preventDefault();
             const userText = chatInput.value.trim();
             if (!userText) return;
-
             pulseMood('surprised', 500);
             setTimeout(() => setMood('idle'), 500);
-
             appendMessage('user', userText);
             chatInput.value = '';
-
             const typingId = showTypingIndicator();
             setMood('typing');
-
             setTimeout(() => {
                 document.getElementById(typingId).remove();
                 appendMessage('bot', getBotResponse(userText));
@@ -439,7 +626,6 @@
 
         function appendMessage(sender, text) {
             const isBot = sender === 'bot';
-            
             const miniEvaHTML = `
                 <div class="w-6 h-6 bg-blue-50 border border-blue-100 rounded-full flex items-center justify-center flex-shrink-0 shadow-sm">
                     <div class="mini-eva scale-75">
@@ -448,11 +634,8 @@
                     </div>
                 </div>
             `;
-
             const userIconHTML = `<div class="w-6 h-6 bg-gray-200 text-gray-600 rounded-full flex items-center justify-center flex-shrink-0"><svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>`;
-
             const iconHTML = isBot ? miniEvaHTML : userIconHTML;
-
             const messageHTML = `
                 <div class="flex items-start gap-1.5 bubble-animate ${isBot ? '' : 'flex-row-reverse'}">
                     ${iconHTML}
@@ -462,7 +645,7 @@
                 </div>
             `;
             chatMessages.insertAdjacentHTML('beforeend', messageHTML);
-            chatMessages.scrollTop = chatMessages.scrollHeight;
+            scrollChatToBottom();
         }
 
         function showTypingIndicator() {
@@ -482,7 +665,7 @@
                     </div>
                 </div>
             `);
-            chatMessages.scrollTop = chatMessages.scrollHeight;
+            scrollChatToBottom();
             return typingId;
         }
 
@@ -492,7 +675,6 @@
                 appendMessage('user', text);
                 setMood('typing');
                 const typingId = showTypingIndicator();
-
                 setTimeout(() => {
                     document.getElementById(typingId).remove();
                     appendMessage('bot', getBotResponse(text));
@@ -501,12 +683,182 @@
             });
         });
 
-        chatToggle.addEventListener('mouseenter', () => {
-            if (!chatInput.value.trim()) setMood('curious');
+        /* EYE CONTACT MOUSE MOVEMENT */
+        let lastY = null;
+        let movementCount = 0;
+        let isLaughing = false;
+
+        chatToggle.addEventListener('mousemove', (e) => {
+            if (!chatWindow.classList.contains('hidden') || isLaughing) return;
+            const currentY = e.clientY;
+            if (lastY !== null) {
+                const diff = currentY - lastY;
+                if (Math.abs(diff) > 5) movementCount++;
+            }
+            lastY = currentY;
+            if (movementCount >= 3) {
+                isLaughing = true;
+                setMood('laughing-shiver');
+                setTimeout(() => {
+                    if (!chatInput.value.trim()) setMood('idle');
+                    else setMood('curious');
+                    isLaughing = false;
+                    movementCount = 0;
+                }, 3500);
+            }
         });
+
         chatToggle.addEventListener('mouseleave', () => {
-            if (!chatInput.value.trim()) setMood('idle');
+            lastY = null;
+            if (!isLaughing) movementCount = 0;
+            if (!chatInput.value.trim() && !chatWindow.classList.contains('flex')) setMood('idle');
+            else if (!chatInput.value.trim()) setMood('idle');
         });
+
+        function goSad() {
+            setMood('sad');
+            chatToggle.classList.add('goodbye');
+        }
+
+        window.addEventListener('load', () => {
+            setMood('happy');
+            setTimeout(() => {
+                if (!chatInput.value.trim() && !chatWindow.classList.contains('flex')) setMood('idle');
+            }, 2500);
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                if (!isLaughing && !chatWindow.classList.contains('flex')) goSad();
+            } else {
+                chatToggle.classList.remove('goodbye');
+                if (!chatInput.value.trim()) {
+                    setMood('happy');
+                    setTimeout(() => {
+                        if (!chatInput.value.trim() && !chatWindow.classList.contains('flex')) setMood('idle');
+                    }, 2000);
+                } else {
+                    setMood('curious');
+                }
+            }
+        });
+
+        window.addEventListener('pagehide', goSad);
+        window.addEventListener('beforeunload', goSad);
+
+        window.addEventListener('focus', () => {
+            chatToggle.classList.remove('goodbye');
+            if (!chatInput.value.trim()) {
+                setMood('happy');
+                setTimeout(() => {
+                    if (!chatInput.value.trim() && !chatWindow.classList.contains('flex')) setMood('idle');
+                }, 1800);
+            }
+        });
+
+        let idleTimer = null;
+        let yawnTimer = null;
+        let isSleeping = false;
+        let isYawning = false;
+        let isDizzy = false;
+
+        function resetIdleTimers() {
+            clearTimeout(idleTimer);
+            clearTimeout(yawnTimer);
+            if (isSleeping) {
+                isSleeping = false;
+                setMood('waking');
+                setTimeout(() => {
+                    if (!chatInput.value.trim() && !chatWindow.classList.contains('flex')) setMood('idle');
+                }, 900);
+            } else if (isYawning) {
+                isYawning = false;
+            }
+
+            yawnTimer = setTimeout(() => {
+                if (chatInput.value.trim() || chatWindow.classList.contains('flex') || isLaughing || isDizzy) return;
+                isYawning = true;
+                setMood('yawning');
+                setTimeout(() => {
+                    isYawning = false;
+                    if (!chatInput.value.trim() && !chatWindow.classList.contains('flex')) setMood('idle');
+                }, 1800);
+            }, 12000);
+
+            idleTimer = setTimeout(() => {
+                if (chatInput.value.trim() || chatWindow.classList.contains('flex') || isLaughing || isDizzy) return;
+                isSleeping = true;
+                setMood('sleeping');
+            }, 25000);
+        }
+
+        ['mousemove', 'keydown', 'click', 'scroll', 'touchstart'].forEach(evt => {
+            document.addEventListener(evt, () => {
+                if (isSleeping || isYawning) {
+                    if (isSleeping) {
+                        isSleeping = false;
+                        setMood('waking');
+                        setTimeout(() => {
+                            if (!chatInput.value.trim() && !chatWindow.classList.contains('flex')) setMood('idle');
+                        }, 900);
+                    }
+                    if (isYawning) isYawning = false;
+                }
+                resetIdleTimers();
+            }, { passive: true });
+        });
+
+        resetIdleTimers();
+
+        function scheduleLookAround() {
+            const delay = 8000 + Math.random() * 7000;
+            setTimeout(() => {
+                const currentMood = moods.find(m => chatToggle.classList.contains(m));
+                if (currentMood === 'idle' && !chatInput.value.trim() && !isSleeping && !isYawning) {
+                    setMood('looking-around');
+                    setTimeout(() => {
+                        if (chatToggle.classList.contains('looking-around')) setMood('idle');
+                    }, 3000);
+                }
+                scheduleLookAround();
+            }, delay);
+        }
+        scheduleLookAround();
+
+        function scheduleWink() {
+            const delay = 10000 + Math.random() * 10000;
+            setTimeout(() => {
+                const currentMood = moods.find(m => chatToggle.classList.contains(m));
+                if (currentMood === 'idle' && !chatInput.value.trim()) {
+                    setMood('winking');
+                    setTimeout(() => {
+                        if (chatToggle.classList.contains('winking')) setMood('idle');
+                    }, 450);
+                }
+                scheduleWink();
+            }, delay);
+        }
+        scheduleWink();
+
+        let scrollCount = 0;
+        let scrollResetTimer = null;
+
+        window.addEventListener('scroll', () => {
+            if (isSleeping || isYawning) return;
+            scrollCount++;
+            clearTimeout(scrollResetTimer);
+            scrollResetTimer = setTimeout(() => { scrollCount = 0; }, 400);
+
+            if (scrollCount >= 8 && !isDizzy) {
+                isDizzy = true;
+                setMood('dizzy');
+                setTimeout(() => {
+                    isDizzy = false;
+                    if (!chatInput.value.trim() && !chatWindow.classList.contains('flex')) setMood('idle');
+                }, 1800);
+                scrollCount = 0;
+            }
+        }, { passive: true });
     </script>
 </body>
 </html>

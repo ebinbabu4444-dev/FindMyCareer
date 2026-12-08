@@ -4,10 +4,11 @@ from myapp import views
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 from django.conf import settings
 from django.conf.urls.static import static
+from django.views.generic import RedirectView
 
 urlpatterns = [
     
-    
+    path('', RedirectView.as_view(url='/login/', permanent=False)),
     # HTML Pages
     path('login/', views.login_page, name='login_page'),
     path('register/', views.register_page, name='register_page'),
